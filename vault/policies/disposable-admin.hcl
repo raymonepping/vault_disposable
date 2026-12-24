@@ -29,3 +29,7 @@ path "sys/internal/counters/*"  { capabilities = ["read"] }
 path "sys/metrics"              { capabilities = ["read"] }
 path "sys/license/status"       { capabilities = ["read"] }
 path "sys/audit"                { capabilities = ["read", "sudo"] }
+
+# `vault operator utilization`: writes a licence utilization snapshot and returns the bundle HashiCorp bills on.
+# vtbx never calls it (it writes); the bundle is what a customer would send next to the activity export.
+path "sys/utilization" { capabilities = ["update"] }

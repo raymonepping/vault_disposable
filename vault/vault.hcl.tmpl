@@ -1,0 +1,22 @@
+# One-node Vault Enterprise on Raft. __PORT__ is the host port, filled in by scripts/vault.sh.
+ui            = true
+disable_mlock = true
+api_addr      = "https://127.0.0.1:__PORT__"
+cluster_addr  = "https://vault-1:8201"
+cluster_name  = "vault-disposable"
+
+storage "raft" {
+  path    = "/vault/file"
+  node_id = "vault-1"
+}
+
+listener "tcp" {
+  address       = "0.0.0.0:8200"
+  tls_cert_file = "/vault/config/tls/vault.pem"
+  tls_key_file  = "/vault/config/tls/vault.key"
+}
+
+telemetry {
+  disable_hostname          = true
+  prometheus_retention_time = "24h"
+}

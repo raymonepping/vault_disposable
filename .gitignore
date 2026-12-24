@@ -228,3 +228,16 @@ AGENTS.override.md
 
 # AI assistant tooling (local only)
 .bob/
+
+# ── Added by commit_gh --harden ─────────────────────────────
+*.env
+.vault.*
+*.vault
+*.jsonl
+input/*
+!input/.gitkeep
+output/*
+!output/.gitkeep
+
+# Lab build output (CA cert, rendered config)
+.build/
